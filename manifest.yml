@@ -1,0 +1,56 @@
+modules:
+  jira:adminPage:
+    - key: seatguard-admin-page
+      resource: main
+      resolver:
+        function: admin-resolver
+      render: native
+      title: "SeatGuard — License & MQB Optimizer"
+
+  scheduledTrigger:
+    - key: seatguard-daily-scan
+      function: daily-scan-fn
+      interval: day
+
+  trigger:
+    - key: seatguard-lifecycle-trigger
+      function: lifecycle-fn
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+
+    - key: seatguard-activity-trigger
+      function: activity-tracker-fn
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+        - avi:jira:commented:issue
+
+  function:
+    - key: admin-resolver
+      handler: index.adminResolver
+    - key: daily-scan-fn
+      handler: index.dailyScanHandler
+    - key: lifecycle-fn
+      handler: index.lifecycleHandler
+    - key: activity-tracker-fn
+      handler: index.activityTrackerHandler
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/8f30f66b-07ab-4d6b-bcbc-b00edc9db9a8
+  # Enable below when ready to convert from Free Beta Sharing to Paid via Atlassian Marketplace:
+  # licensing:
+  #   enabled: true
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - read:jira-user
+    - manage:jira-configuration

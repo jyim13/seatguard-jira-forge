@@ -1,0 +1,24 @@
+{
+  "name": "seatguard-forge",
+  "version": "1.0.0",
+  "description": "Zero-egress Atlassian Forge app that detects dormant Jira users, prevents MQB seat overages, and safely reclaims unused licenses.",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "validate:manifest": "node scripts/validate-manifest.cjs",
+    "lint": "forge lint",
+    "deploy": "forge deploy",
+    "eligibility": "forge eligibility"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/bridge": "latest",
+    "@forge/kvs": "latest",
+    "@forge/react": "latest",
+    "@forge/resolver": "latest",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/cli": "latest"
+  }
+}
